@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matchy35-budapest.vercel.app/sitemap.xml

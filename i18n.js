@@ -173,6 +173,7 @@ window.MATCHY_I18N = {
     "menu.extrasSweetDesc": "Vanília / karamell / cukormentes",
 
     "menu.note": "A matcha italok és teák ára megegyezik a hivatalos, pultnál kifüggesztett itallappal. A desszertek ára tájékoztató jellegű — válaszd ki a neked kényelmes cukorszintet a pultnál!",
+    "menu.allergenNote": "Allergén információ: minden ital és desszert tartalmazhat tejet, glutént, tojást, szóját vagy diófélét. Konkrét összetevőkről és érzékenységről kérdezd pultosainkat, vagy nézd meg a pultnál kifüggesztett allergén táblázatot.",
 
     "custom.eyebrow": "SZEMÉLYRE SZABHATÓ ÍZEK",
     "custom.title": "Állítsd össze a saját poharad",
@@ -220,12 +221,14 @@ window.MATCHY_I18N = {
 
     "reviews.eyebrow": "VENDÉGEINK ÍRTÁK",
     "reviews.title": "Miért térnek vissza hozzánk a Corvin-negyedben?",
-    "reviews.q1": "„Végre egy hely Budapesten, ahol kérhetem félig édesen a matchát, és tényleg érezni a zöld tea igazi, telt ízét. A sós karamellhab kötelező!”",
-    "reviews.a1": "Dóra · Google vélemény (5/5)",
-    "reviews.q2": "„A soufflé pancake olyan puha, mint egy felhő, az epres jeges matcha pedig pont úgy néz ki élőben is, mint a fotókon.”",
-    "reviews.a2": "Máté · Helyi idegenvezető (5/5)",
-    "reviews.q3": "„Két percre van a Corvin sétánytól, kedves a kiszolgálás, és zabtejjel is szuper krémes a Biscoff Matcha.”",
-    "reviews.a3": "Elena · Google vélemény (5/5)",
+    "reviews.subtitle": "Valódi Google-vélemények a vendégeinktől — 4,7★ összesen 465 értékelésből.",
+    "reviews.allLink": "Mind a 465 Google-vélemény megtekintése →",
+    "reviews.q1": "„Isteni a palacsinta, de óvatosan, hatalmas! A mangós matcha és a mochi is tökéletes volt. A hely tágas, a kiszolgálás nagyon kedves.”",
+    "reviews.a1": "Dora Farkas · Helyi idegenvezető, Google-vélemény (5/5)",
+    "reviews.q2": "„Már tényleg nagyon sok matcházót kipróbáltam Budapesten, és messze ez viszi az első helyet. Nagyon finomra készítik a különleges ízesítésű féléket.”",
+    "reviews.a2": "Kamilla Borbély · Google-vélemény (5/5)",
+    "reviews.q3": "„Brutál finom matchát és szuflépalacsinták. Többször voltunk már itt, és fantasztikus élményben volt részünk.”",
+    "reviews.a3": "Dimovics József · Google-vélemény (5/5)",
 
     "visit.eyebrow": "LÁTOGASS EL HOZZÁNK",
     "visit.title": "Ugorj be egy friss matchára a Corvin-negyednél",
@@ -416,6 +419,7 @@ window.MATCHY_I18N = {
     "menu.extrasSweetDesc": "Vanilla / caramel / sugar-free",
 
     "menu.note": "Matcha drink and tea prices match the official board posted at our counter. Dessert prices are indicative — pick your preferred sweetness at the counter!",
+    "menu.allergenNote": "Allergen information: all drinks and desserts may contain milk, gluten, egg, soy or tree nuts. Ask our staff about specific ingredients or sensitivities, or check the allergen chart posted at the counter.",
 
     "custom.eyebrow": "TAILORED TO YOUR PALATE",
     "custom.title": "Build your custom Matchy35° cup",
@@ -463,12 +467,14 @@ window.MATCHY_I18N = {
 
     "reviews.eyebrow": "WHAT GUESTS SAY",
     "reviews.title": "Why Corvin Quarter regulars keep coming back",
-    "reviews.q1": "“Finally a spot in Budapest where you can ask for half-sugar matcha and really taste the rich green tea. The salted caramel foam is unreal!”",
-    "reviews.a1": "Dóra · Google Review (5/5)",
-    "reviews.q2": "“The soufflé pancakes are genuinely cloud-soft, and the layered strawberry matcha looks just as good in real life as on Instagram.”",
-    "reviews.a2": "Máté · Local Guide (5/5)",
-    "reviews.q3": "“Two minutes from Corvin Promenade, super friendly baristas, and the Biscoff Matcha with oat milk is our weekend ritual.”",
-    "reviews.a3": "Elena · Google Review (5/5)",
+    "reviews.subtitle": "Real Google reviews from our guests — 4.7★ out of 465 ratings.",
+    "reviews.allLink": "See all 465 Google reviews →",
+    "reviews.q1": "“The pancake is divine, but careful, it's huge! The mango matcha and the mochi were perfect too. The place is spacious, and the service is really friendly.”",
+    "reviews.a1": "Dora Farkas · Local Guide, Google Review (5/5)",
+    "reviews.q2": "“I've tried a lot of matcha bars in Budapest, and this one is by far in first place. They make the specialty-flavored drinks really well.”",
+    "reviews.a2": "Kamilla Borbély · Google Review (5/5)",
+    "reviews.q3": "“Incredibly delicious matcha and soufflé pancakes. We've been here several times already and had a fantastic experience.”",
+    "reviews.a3": "Dimovics József · Google Review (5/5)",
 
     "visit.eyebrow": "VISIT MATCHY35°",
     "visit.title": "Drop by for a fresh pour near Corvin Quarter",

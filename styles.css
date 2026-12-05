@@ -842,6 +842,13 @@ body.nav-open .mobile-drawer {
   color: var(--color-muted-foreground);
 }
 
+.menu-allergen-note {
+  margin-top: var(--space-sm);
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  opacity: 0.85;
+}
+
 /* Official Menu Board Showcase */
 .board-showcase {
   display: grid;
@@ -1231,6 +1238,16 @@ body.nav-open .mobile-drawer {
   color: var(--color-muted-foreground);
 }
 
+.reviews-more {
+  margin: var(--space-lg) 0 0;
+  text-align: center;
+}
+
+.reviews-more a {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
 /* Visit Section */
 .visit-card {
   background: var(--color-card);
@@ -1291,6 +1308,18 @@ body.nav-open .mobile-drawer {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-lg);
+}
+
+.map-embed {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  line-height: 0;
+}
+
+.map-embed iframe {
+  display: block;
+  filter: grayscale(0.15) contrast(1.02);
 }
 
 .hours-box {
