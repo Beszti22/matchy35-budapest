@@ -939,38 +939,19 @@ body.nav-open .mobile-drawer {
   text-align: center;
 }
 
-.cup-glass {
+.cup-glass-frame {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   width: 156px;
   height: 224px;
-  margin: 0 auto var(--space-lg);
   border: 4px solid var(--color-foreground);
   border-top-width: 2px;
   border-radius: 10px 10px 30px 30px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-background);
+  background: transparent;
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55);
-}
-
-.cup-layer {
-  width: 100%;
-  transition: background-color 280ms var(--ease-smooth), height 280ms var(--ease-smooth);
-}
-
-.cup-layer-top {
-  height: 36%;
-  background: var(--layer-matcha);
-}
-
-.cup-layer-mid {
-  height: 38%;
-  background: var(--layer-milk);
-}
-
-.cup-layer-bot {
-  height: 26%;
-  background: var(--layer-strawberry);
+  pointer-events: none;
 }
 
 .cup-order-label {
@@ -1460,51 +1441,20 @@ main,
   z-index: 1;
 }
 
-/* Cup builder: pour animation */
+/* Cup builder: canvas pour animation */
 .cup-glass-wrap {
   position: relative;
   width: 156px;
+  height: 274px;
   margin: 0 auto var(--space-lg);
 }
 
-.cup-glass-wrap .cup-glass {
-  margin: 0;
-}
-
-.cup-stream {
+.cup-canvas {
   position: absolute;
-  left: calc(50% - 3px);
-  top: -44px;
-  width: 6px;
-  height: 0;
-  border-radius: 0 0 4px 4px;
-  background: var(--layer-matcha);
-  opacity: 0;
-  z-index: 2;
-}
-
-.cup-glass-wrap.is-pouring .cup-stream {
-  animation: cup-stream 1.5s ease-in-out both;
-}
-
-.cup-glass-wrap.is-pouring .cup-layer {
-  animation: layer-fill 0.7s var(--ease-smooth) both;
-}
-
-.cup-glass-wrap.is-pouring .cup-layer-bot { animation-delay: 0.15s; }
-.cup-glass-wrap.is-pouring .cup-layer-mid { animation-delay: 0.45s; }
-.cup-glass-wrap.is-pouring .cup-layer-top { animation-delay: 0.8s; }
-
-@keyframes cup-stream {
-  0% { height: 0; opacity: 1; }
-  30% { height: 170px; opacity: 1; }
-  80% { height: 170px; opacity: 1; }
-  100% { height: 170px; opacity: 0; }
-}
-
-@keyframes layer-fill {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Mobile sticky CTA */
@@ -1539,6 +1489,4 @@ main,
   .ticker-track { animation: none; }
   .crave-ticker { overflow-x: auto; }
   .hero-ctas .btn-primary { animation: none; }
-  .cup-glass-wrap.is-pouring .cup-stream,
-  .cup-glass-wrap.is-pouring .cup-layer { animation: none; }
 }

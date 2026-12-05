@@ -14,6 +14,8 @@
     lightboxIndex: 0
   };
 
+  let cupPourTrigger = null;
+
   function getDict(lang) {
     return (window.MATCHY_I18N && window.MATCHY_I18N[lang]) || {};
   }
@@ -146,11 +148,8 @@
   }
 
   function triggerPour() {
-    const wrap = document.getElementById("cup-wrap");
-    if (!wrap || reducedMotion()) return;
-    wrap.classList.remove("is-pouring");
-    void wrap.offsetWidth;
-    wrap.classList.add("is-pouring");
+    if (reducedMotion()) return;
+    if (cupPourTrigger) cupPourTrigger();
   }
 
   function initTide() {
@@ -193,27 +192,16 @@
   }
 
   function initCustomizer() {
-    const botLayer = document.getElementById("cup-layer-bot");
-    const midLayer = document.getElementById("cup-layer-mid");
-
     document.querySelectorAll(".choice-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const group = btn.getAttribute("data-group");
         const val = btn.getAttribute("data-val");
-        const color = btn.getAttribute("data-color");
 
         document.querySelectorAll(`.choice-btn[data-group="${group}"]`).forEach((sibling) => {
           sibling.classList.toggle("is-selected", sibling === btn);
         });
 
         state[group] = val;
-        if (group === "base" && botLayer && color) {
-          botLayer.style.backgroundColor = color;
-          botLayer.style.height = val === "pure" ? "12%" : "26%";
-        }
-        if (group === "milk" && midLayer && color) {
-          midLayer.style.backgroundColor = color;
-        }
         updateCupOrderText();
         triggerPour();
       });
@@ -283,6 +271,254 @@
         showSlide(diff > 0 ? state.lightboxIndex - 1 : state.lightboxIndex + 1);
       }
     }, { passive: true });
+  }
+
+  function initCupCanvas() {
+    const wrap = document.getElementById("cup-wrap");
+    const canvas = document.getElementById("cup-canvas");
+    const frame = wrap ? wrap.querySelector(".cup-glass-frame") : null;
+    if (!wrap || !canvas || !canvas.getContext || !frame) return;
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, t = 0, rafId = null, running = false;
+    let glassX = 0, glassY = 0, glassW = 0, glassH = 0;
+    let pourStart = null;
+
+    const BASE_VAR = { strawberry: "--layer-strawberry", salted: "--layer-salted", mango: "--layer-mango", pure: "--layer-matcha" };
+    const MILK_VAR = { oat: "--layer-milk", whole: "--layer-whole", coconut: "--layer-coconut", soda: "--layer-soda" };
+
+    function cssVar(name, fallback) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    }
+
+    function measure() {
+      const hostRect = wrap.getBoundingClientRect();
+      const frameRect = frame.getBoundingClientRect();
+      w = hostRect.width;
+      h = hostRect.height;
+      glassX = frameRect.left - hostRect.left;
+      glassY = frameRect.top - hostRect.top;
+      glassW = frameRect.width;
+      glassH = frameRect.height;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function roundedRectPath(x, y, width, height, rTL, rTR, rBR, rBL) {
+      ctx.beginPath();
+      ctx.moveTo(x + rTL, y);
+      ctx.lineTo(x + width - rTR, y);
+      ctx.arcTo(x + width, y, x + width, y + rTR, rTR);
+      ctx.lineTo(x + width, y + height - rBR);
+      ctx.arcTo(x + width, y + height, x + width - rBR, y + height, rBR);
+      ctx.lineTo(x + rBL, y + height);
+      ctx.arcTo(x, y + height, x, y + height - rBL, rBL);
+      ctx.lineTo(x, y + rTL);
+      ctx.arcTo(x, y, x + rTL, y, rTL);
+      ctx.closePath();
+    }
+
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
+    }
+
+    function layerProgress(delay, dur, elapsed) {
+      if (elapsed == null) return 0;
+      const f = (elapsed - delay) / dur;
+      return easeOutCubic(Math.max(0, Math.min(1, f)));
+    }
+
+    function drawFrame() {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      if (w < 1 || h < 1 || glassW < 1) {
+        if (running) rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
+
+      const elapsed = pourStart != null ? (performance.now() - pourStart) / 1000 : null;
+      const botP = layerProgress(0.15, 0.7, elapsed);
+      const midP = layerProgress(0.45, 0.7, elapsed);
+      const topP = layerProgress(0.8, 0.7, elapsed);
+
+      const baseColor = cssVar(BASE_VAR[state.base] || "--layer-strawberry", "#c9335a");
+      const milkColor = cssVar(MILK_VAR[state.milk] || "--layer-milk", "#f7f3e8");
+      const matchaColor = cssVar("--layer-matcha", "#2e6f40");
+
+      const isPureBase = state.base === "pure";
+      const baseFinalH = glassH * (isPureBase ? 0.12 : 0.26);
+      const milkFinalH = glassH * 0.38;
+      const matchaFinalH = glassH * (isPureBase ? 0.5 : 0.36);
+
+      const curBaseH = baseFinalH * botP;
+      const curMilkH = milkFinalH * midP;
+      const curMatchaH = matchaFinalH * topP;
+
+      const glassBottom = glassY + glassH;
+      const baseTop = glassBottom - curBaseH;
+      const milkTop = baseTop - curMilkH;
+      const matchaTop = milkTop - curMatchaH;
+      const liquidTop = curMatchaH > 0.5 ? matchaTop : (curMilkH > 0.5 ? milkTop : baseTop);
+      const liquidTotalH = curBaseH + curMilkH + curMatchaH;
+
+      ctx.save();
+      roundedRectPath(glassX, glassY, glassW, glassH, 8, 8, 27, 27);
+      ctx.clip();
+
+      if (curBaseH > 0.4) {
+        ctx.fillStyle = baseColor;
+        ctx.fillRect(glassX, baseTop, glassW, curBaseH + 2);
+      }
+      if (curMilkH > 0.4) {
+        ctx.fillStyle = milkColor;
+        ctx.fillRect(glassX, milkTop, glassW, curMilkH + 2);
+      }
+      if (curMatchaH > 0.4) {
+        ctx.fillStyle = matchaColor;
+        ctx.fillRect(glassX, matchaTop, glassW, curMatchaH + 2);
+      }
+
+      function seam(y, colorTop, colorBottom) {
+        const grad = ctx.createLinearGradient(0, y - 5, 0, y + 5);
+        grad.addColorStop(0, colorTop);
+        grad.addColorStop(1, colorBottom);
+        ctx.fillStyle = grad;
+        ctx.fillRect(glassX, y - 5, glassW, 10);
+      }
+      if (curBaseH > 1 && curMilkH > 1) seam(baseTop, milkColor, baseColor);
+      if (curMilkH > 1 && curMatchaH > 1) seam(milkTop, matchaColor, milkColor);
+
+      if (liquidTotalH > 1) {
+        ctx.beginPath();
+        ctx.moveTo(glassX, liquidTop + 6);
+        for (let x = 0; x <= glassW; x += 6) {
+          const yy = liquidTop + Math.sin(x * 0.25 + t * 3.2) * 1.4;
+          ctx.lineTo(glassX + x, yy);
+        }
+        ctx.lineTo(glassX + glassW, liquidTop + 6);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.fill();
+      }
+
+      if (liquidTotalH > 10) {
+        for (let i = 0; i < 9; i++) {
+          const phase = (t * 0.22 + i * 0.41) % 1;
+          const bx = glassX + ((i * 37) % Math.max(glassW - 10, 1)) + 5;
+          const by = glassBottom - phase * liquidTotalH * 0.92 - 3;
+          if (by > liquidTop + 2 && by < glassBottom) {
+            const r = 1 + 1.4 * Math.sin(i * 1.7 + t);
+            ctx.beginPath();
+            ctx.arc(bx, by, Math.max(r, 0.6), 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+            ctx.fill();
+          }
+        }
+      }
+
+      const gleamGrad = ctx.createLinearGradient(glassX, 0, glassX + glassW * 0.34, 0);
+      gleamGrad.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+      gleamGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = gleamGrad;
+      ctx.fillRect(glassX, glassY, glassW * 0.34, glassH);
+
+      ctx.restore();
+
+      if (elapsed != null && elapsed < 1.15 && liquidTotalH < glassH - 1) {
+        const streamX = glassX + glassW * 0.5;
+        const topY = 2;
+        const targetY = liquidTop > topY ? liquidTop : glassBottom;
+        const streamLen = Math.max(targetY - topY, 4);
+        const segments = 14;
+        const leftPts = [];
+        const rightPts = [];
+        for (let i = 0; i <= segments; i++) {
+          const frac = i / segments;
+          const y = topY + frac * streamLen;
+          const halfWidth = Math.max(0.8, 3.2 * (1 - frac * 0.4));
+          const wob = Math.sin(frac * 6 + t * 6) * 1.1 * frac;
+          const x = streamX + wob;
+          leftPts.push([x - halfWidth, y]);
+          rightPts.push([x + halfWidth, y]);
+        }
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+        for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+        for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(61, 138, 83, 0.78)";
+        ctx.fill();
+
+        const rPhase = (t * 2.4) % 1;
+        ctx.beginPath();
+        ctx.ellipse(streamX, targetY, 4 + rPhase * 14, 1.4 + rPhase * 3.2, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, " + (0.5 * (1 - rPhase)) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        for (let i = 0; i < 3; i++) {
+          const sphase = (t * 3 + i * 0.3) % 1;
+          const spread = (i - 1) * 4;
+          const localT = sphase * 0.3;
+          const sx = streamX + spread;
+          const sy = targetY - (30 * localT - 220 * localT * localT);
+          if (sy < targetY) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, " + Math.max(0, 1 - sphase) * 0.6 + ")";
+            ctx.fill();
+          }
+        }
+      }
+
+      if (running) rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      measure();
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    window.addEventListener("resize", () => {
+      measure();
+    }, { passive: true });
+
+    if (reducedMotion()) {
+      measure();
+      pourStart = -9999;
+      drawFrame();
+      return;
+    }
+
+    cupPourTrigger = function () {
+      pourStart = performance.now();
+      start();
+    };
+
+    measure();
+    drawFrame();
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.05 });
+      io.observe(wrap);
+    }
   }
 
   function initHeroPourCanvas() {
@@ -695,6 +931,7 @@
     initNavigation();
     initMenuFilter();
     initCustomizer();
+    initCupCanvas();
     initTide();
     initTilt();
     initPourOnView();
