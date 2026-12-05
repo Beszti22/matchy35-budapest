@@ -285,6 +285,169 @@
     }, { passive: true });
   }
 
+  function initRitualCanvas() {
+    const canvas = document.getElementById("ritual-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const host = canvas.parentElement;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, t = 0, rafId = null, running = false;
+
+    function resize() {
+      const rect = host.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame() {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      if (w < 1 || h < 1) {
+        if (running) rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
+
+      const cx = w * (w > 780 ? 0.82 : 0.5);
+      const cy = h * 0.56;
+      const rx = Math.max(60, Math.min(w, h) * 0.17);
+      const ry = rx * 0.52;
+      const bowlCy = cy - ry * 0.3;
+
+      // Rising steam
+      for (let i = 0; i < 3; i++) {
+        const phase = t * 0.6 + i * 2.1;
+        const sx = cx - rx * 0.3 + i * rx * 0.3;
+        const sy0 = cy - ry * 2.5;
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(245, 242, 234, " + (0.08 + 0.05 * Math.sin(phase)) + ")";
+        ctx.lineWidth = 2;
+        ctx.moveTo(sx, sy0);
+        for (let k = 0; k < 5; k++) {
+          ctx.lineTo(sx + Math.sin(phase + k * 0.8) * 6, sy0 - k * 10);
+        }
+        ctx.stroke();
+      }
+
+      // Chawan bowl body
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry * 1.9, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 242, 234, 0.05)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(200, 230, 184, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Swirling matcha liquid, clipped to the bowl mouth
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
+      ctx.clip();
+
+      ctx.beginPath();
+      ctx.ellipse(cx, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(46, 111, 64, 0.5)";
+      ctx.fill();
+
+      for (let layer = 0; layer < 3; layer++) {
+        const rot = t * (0.5 + layer * 0.2) + layer * 2;
+        ctx.save();
+        ctx.translate(cx, bowlCy);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.ellipse(
+          rx * 0.15 * Math.sin(layer + t * 0.3),
+          ry * 0.12 * Math.cos(layer + t * 0.3),
+          rx * (0.78 - layer * 0.14),
+          ry * (0.7 - layer * 0.12),
+          0, 0, Math.PI * 2
+        );
+        ctx.fillStyle = "rgba(61, 138, 83, " + (0.45 - layer * 0.1) + ")";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Froth bubbles near the rim
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 + t * 0.6;
+        const bx = cx + Math.cos(ang) * rx * 0.58;
+        const by = bowlCy + Math.sin(ang) * ry * 0.5;
+        const r = 2.4 + 1.8 * Math.sin(t * 2.2 + i);
+        ctx.beginPath();
+        ctx.arc(bx, by, Math.max(r, 1), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(200, 230, 184, " + (0.22 + 0.16 * Math.sin(t * 3 + i)) + ")";
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Bamboo chasen whisking in a fast circular motion
+      const whiskCx = cx + Math.cos(t * 6) * rx * 0.2;
+      const whiskCy = bowlCy + Math.sin(t * 6) * ry * 0.22;
+      const handleTopX = cx + rx * 0.7;
+      const handleTopY = cy - ry * 3.1;
+
+      ctx.beginPath();
+      ctx.moveTo(handleTopX, handleTopY);
+      ctx.lineTo(whiskCx, whiskCy - ry * 0.5);
+      ctx.strokeStyle = "rgba(200, 166, 110, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(200, 166, 110, 0.4)";
+      ctx.lineWidth = 1.2;
+      const tineCount = 9;
+      for (let i = 0; i < tineCount; i++) {
+        const spread = (i / (tineCount - 1) - 0.5) * rx * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(whiskCx, whiskCy - ry * 0.5);
+        ctx.quadraticCurveTo(
+          whiskCx + spread * 0.6, whiskCy - ry * 0.05,
+          whiskCx + spread, whiskCy + ry * 0.3
+        );
+        ctx.stroke();
+      }
+
+      if (running) rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      resize();
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+    }, { passive: true });
+
+    if (reducedMotion()) {
+      resize();
+      drawFrame();
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? start() : stop()));
+      }, { threshold: 0.08 });
+      io.observe(host);
+    } else {
+      start();
+    }
+  }
+
   function initAnimations() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced || typeof window.gsap === "undefined") return;
@@ -350,5 +513,6 @@
     initPourOnView();
     initLightbox();
     initAnimations();
+    initRitualCanvas();
   });
 })();

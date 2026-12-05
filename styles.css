@@ -587,6 +587,31 @@ body.nav-open .mobile-drawer {
   color: var(--color-on-dark);
 }
 
+#craft.section-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.ritual-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+#craft .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ritual-canvas {
+    opacity: 0.35;
+  }
+}
+
 .section-dark .eyebrow {
   color: var(--color-highlight-dark);
 }
@@ -772,6 +797,18 @@ body.nav-open .mobile-drawer {
 @media (min-width: 900px) {
   .board-showcase {
     grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.board-showcase-solo {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .board-showcase-solo {
+    grid-template-columns: 1fr;
   }
 }
 
