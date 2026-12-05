@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matchy35° Budapest | Japán Matcha Bár &amp; Desszertező a Corvin-negyedben</title>
+  <meta name="description" content="Rétegezett japán matcha latte, sós karamellhab, yuzu matcha szóda, friss soufflé pancake és kézműves mochi a Corvin-negyednél. Nyitva minden nap 09:00–21:00.">
+  <link rel="canonical" href="https://matchy35-budapest.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matchy35° Budapest | Japán Matcha Bár &amp; Desszertező">
+  <meta property="og:description" content="Rétegezett japán matcha italok, sós karamellhab, soufflé pancake és kézműves mochi a Corvin-negyedben. Nyitva H–V 09:00–21:00.">
+  <meta property="og:url" content="https://matchy35-budapest.vercel.app/">
+  <meta property="og:image" content="https://matchy35-budapest.vercel.app/assets/images/hero-matcha-duo.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Noto+Serif+JP:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ugrás a tartalomra</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Matchy35 Budapest főoldal">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19C5 11 11 5 19 5C19 13 13 19 5 19Z"></path>
+            <path d="M5 19L12 12"></path>
+          </svg>
+        </span>
+        <span>Matchy35<span class="brand-deg">°</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Fő navigáció">
+        <a href="#menu" data-i18n="nav.menu">Étlap</a>
+        <a href="#customize" data-i18n="nav.customize">Saját pohár</a>
+        <a href="#craft" data-i18n="nav.craft">Desszertek &amp; Rituálé</a>
+        <a href="#gallery" data-i18n="nav.gallery">Galéria</a>
+        <a href="#visit" data-i18n="nav.visit">Helyszín</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" data-i18n-aria="nav.langAria" aria-label="Nyelv váltása angolra">EN</button>
+        <a href="#menu" class="btn btn-primary btn-sm header-cta" data-i18n="nav.cta">Irány az étlap</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuToggleAria" aria-label="Menü megnyitása vagy bezárása">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobil navigáció">
+    <a href="#menu" class="mobile-link" data-i18n="nav.menu">Étlap</a>
+    <a href="#customize" class="mobile-link" data-i18n="nav.customize">Saját pohár</a>
+    <a href="#craft" class="mobile-link" data-i18n="nav.craft">Desszertek &amp; Rituálé</a>
+    <a href="#gallery" class="mobile-link" data-i18n="nav.gallery">Galéria</a>
+    <a href="#visit" class="mobile-link" data-i18n="nav.visit">Helyszín</a>
+    <a href="#menu" class="btn btn-primary mobile-link" data-i18n="nav.cta">Irány az étlap</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-jp-stamp" aria-hidden="true">宇治抹茶</div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="live-hours-badge" data-i18n="hero.badgeMorning">Nyitva minden nap 09:00–21:00 · Corvin-negyed</span>
+          </div>
+          <span class="eyebrow hero-anim" data-i18n="hero.eyebrow">JAPÁN MATCHA BÁR &amp; DESSZERTEZŐ · BUDAPEST VIII.</span>
+          <h1 class="hero-title hero-anim" data-i18n="hero.title">Rétegezett japán matcha és felhőkönnyű desszertek.</h1>
+          <p class="hero-subtitle hero-anim" data-i18n="hero.subtitle">Frissen felhabosított matcha, házi eper- és mangópüré, sós karamellhab és rendelésre sült soufflé pancake a Nagy Templom utcában — pontosan olyan édesen, ahogy te szereted.</p>
+
+          <div class="hero-ctas hero-anim">
+            <a href="#menu" class="btn btn-primary" data-i18n="hero.ctaPrimary">Megnézem az étlapot</a>
+            <a href="https://maps.google.com/?q=Matchy35+Budapest+Nagy+Templom+utca+17-33" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Útvonal a bárba</a>
+          </div>
+
+          <div class="hero-stats hero-anim">
+            <div>
+              <span class="stat-value" data-i18n="hero.stat1Value">4.7 ★</span>
+              <span class="stat-label" data-i18n="hero.stat1Label">Google értékelés</span>
+            </div>
+            <div>
+              <span class="stat-value" data-i18n="hero.stat2Value">09–21h</span>
+              <span class="stat-label" data-i18n="hero.stat2Label">Hétfőtől vasárnapig</span>
+            </div>
+            <div>
+              <span class="stat-value" data-i18n="hero.stat3Value">0–100%</span>
+              <span class="stat-label" data-i18n="hero.stat3Label">Választható édességszint</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/images/hero-matcha-duo.webp" alt="Rétegezett jeges epres matcha latte és sós karamellhabos matcha a Matchy35° pultján" data-i18n-alt="hero.imgAlt" width="896" height="1200" fetchpriority="high" decoding="async">
+          </div>
+          <div class="float-card float-top">
+            <strong data-i18n="hero.floatTopTitle">Frissen habosítva</strong>
+            <span data-i18n="hero.floatTopSub">Csomómentes, élénkzöld réteg minden pohár tetején</span>
+          </div>
+          <div class="float-card float-bot">
+            <strong data-i18n="hero.floatBotTitle">Félig édesen is kérheted</strong>
+            <span data-i18n="hero.floatBotSub">50%-os vagy cukormentes opció felár nélkül</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Strip -->
+    <div class="feature-strip">
+      <div class="container">
+        <ul class="strip-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span data-i18n="strip.item1">Frissen felvert japán matcha</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span data-i18n="strip.item2">Soufflé pancake &amp; házi mochi</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span data-i18n="strip.item3">Zab-, mandula- és kókusztejjel is</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span data-i18n="strip.item4">Corvin sétánytól 2 perc sétára</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="menu.eyebrow">ITAL- ÉS DESSZERTLAP</span>
+          <h2 class="section-title" data-i18n="menu.title">Válassz réteget a napodhoz</h2>
+          <p class="section-subtitle" data-i18n="menu.subtitle">Minden matcha italunkat kérheted hidegen jéggel vagy gőzölve melegen, növényi tejjel és egyéni cukorszinttel.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Étlap szűrő">
+          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="menu.filterAll">Összes kedvenc</button>
+          <button type="button" class="filter-btn" data-filter="signature" data-i18n="menu.filterSignature">Krémes &amp; Signature</button>
+          <button type="button" class="filter-btn" data-filter="fruity" data-i18n="menu.filterFruity">Gyümölcsös &amp; Szódás</button>
+          <button type="button" class="filter-btn" data-filter="desserts" data-i18n="menu.filterDesserts">Japán Desszertek</button>
+          <button type="button" class="filter-btn" data-filter="coffee" data-i18n="menu.filterCoffee">Specialty Kávé</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card" data-category="fruity">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item1.name">Strawberry Matcha Latte</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item1.desc">Házi eperpüré réteg a pohár alján, selymes tej és frissen felvert japán matcha a tetején.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item1.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="signature">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item2.name">Caramel Salted Foam Matcha</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item2.desc">Lágy karamellás matcha vastag, enyhén sós tejszínhabkoronával — egyszerre édes és sós.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item2.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="signature">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item3.name">Biscoff Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item3.desc">Karamellizált kekszkrém, hideg tejhab és ropogós Lotus kekszmorzsa karakteres matchával.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item3.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="signature">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item4.name">Taro Cloud Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item4.desc">Krémes lila taro és élénkzöld matcha látványos, bársonyos találkozása egyetlen pohárban.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item4.price">2 790 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="fruity">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item5.name">Mango Matcha Latte</h3>
+                <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item5.desc">Napsütötte mangópüré, hideg tej és tiszta zöld tea rétegezve, szirupos mellékíz nélkül.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item5.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-mango)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="fruity">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item6.name">Yuzu Matcha Soda</h3>
+                <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item6.desc">Japán yuzu citrus, jéghideg buborékos víz és egy adag friss matcha — könnyű délutáni frissítő.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item6.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-soda)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="signature">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item7.name">Classic Matchy 35°</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item7.desc">Letisztult, bambuszpamaccsal habosított matcha latte melegen vagy jégre töltve.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item7.price">2 270 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="signature">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item8.name">Earl Grey / Vanilla Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item8.desc">Bergamottos szálas Earl Grey kivonattal vagy valódi vaníliával lágyított krémes matcha latte.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item8.price">2 510 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item9.name">Soufflé Pancake Matcha Krémmel</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item9.desc">Magas, rezgősen könnyű japán palacsinta sűrű matcha mascarponéval és friss gyümölccsel.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item9.price">3 190 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item10.name">Matcha Basque Cheesecake &amp; Roll</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item10.desc">Krémes belsejű sült matcha sajttorta vagy pillekönnyű, matcha krémmel töltött piskótatekercs.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item10.price">2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item11.name">Kézműves Japán Mochi</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item11.desc">Puha rizstészta burokban hűtött matcha, eper vagy fekete szezám krémtöltelék.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item11.price">1 430 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item12.name">Flat White / Latte / Cappuccino</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item12.desc">Gondosan pörkölt espresso alapú kávéitalok (Espresso 950 Ft · Americano 1 190 Ft · Latte 1 670 Ft).</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item12.price">950 Ft-tól</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <p class="menu-note" data-i18n="menu.note">A feltüntetett árak tájékoztató jellegűek. Kérd zab-, mandula- vagy kókusztejjel, és válaszd ki a neked kényelmes cukorszintet a pultnál!</p>
+      </div>
+    </section>
+
+    <!-- Interactive Customizer -->
+    <section id="customize" class="section section-muted">
+      <div class="container customizer-layout">
+        <div>
+          <div class="section-header reveal-up">
+            <span class="eyebrow" data-i18n="custom.eyebrow">SZEMÉLYRE SZABHATÓ ÍZEK</span>
+            <h2 class="section-title" data-i18n="custom.title">Állítsd össze a saját poharad</h2>
+            <p class="section-subtitle" data-i18n="custom.subtitle">Sokan szeretik kevésbé édesen a matchát: nálunk pontosan beállíthatod az alapot, a tejet és a cukorszintet is.</p>
+          </div>
+
+          <div class="step-group">
+            <p class="step-title" data-i18n="custom.step1">1. Alsó ízréteg</p>
+            <div class="choice-row" role="group" aria-label="Alsó ízréteg">
+              <button type="button" class="choice-btn is-selected" data-group="base" data-val="strawberry" data-color="var(--layer-strawberry)" data-i18n="custom.base.strawberry">Házi eperpüré</button>
+              <button type="button" class="choice-btn" data-group="base" data-val="salted" data-color="var(--layer-salted)" data-i18n="custom.base.salted">Sós karamellhab</button>
+              <button type="button" class="choice-btn" data-group="base" data-val="mango" data-color="var(--layer-mango)" data-i18n="custom.base.mango">Érett mangó</button>
+              <button type="button" class="choice-btn" data-group="base" data-val="pure" data-color="var(--layer-matcha)" data-i18n="custom.base.pure">Tiszta Classic Matcha</button>
+            </div>
+          </div>
+
+          <div class="step-group">
+            <p class="step-title" data-i18n="custom.step2">2. Tej vagy szóda</p>
+            <div class="choice-row" role="group" aria-label="Tej vagy szóda">
+              <button type="button" class="choice-btn is-selected" data-group="milk" data-val="oat" data-color="var(--layer-milk)" data-i18n="custom.milk.oat">Barista zabtej</button>
+              <button type="button" class="choice-btn" data-group="milk" data-val="whole" data-color="var(--layer-whole)" data-i18n="custom.milk.whole">Krémes tej</button>
+              <button type="button" class="choice-btn" data-group="milk" data-val="coconut" data-color="var(--layer-coconut)" data-i18n="custom.milk.coconut">Kókusztej</button>
+              <button type="button" class="choice-btn" data-group="milk" data-val="soda" data-color="var(--layer-soda)" data-i18n="custom.milk.soda">Buborékos Yuzu víz</button>
+            </div>
+          </div>
+
+          <div class="step-group">
+            <p class="step-title" data-i18n="custom.step3">3. Édességszint</p>
+            <div class="choice-row" role="group" aria-label="Édességszint">
+              <button type="button" class="choice-btn" data-group="sweet" data-val="0" data-i18n="custom.sweet.0">0% Cukor nélkül</button>
+              <button type="button" class="choice-btn is-selected" data-group="sweet" data-val="50" data-i18n="custom.sweet.50">50% Félig édes (Kedvenc)</button>
+              <button type="button" class="choice-btn" data-group="sweet" data-val="100" data-i18n="custom.sweet.100">100% Klasszikus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cup-preview-card" aria-live="polite">
+          <div class="cup-glass" aria-hidden="true">
+            <div id="cup-layer-top" class="cup-layer cup-layer-top"></div>
+            <div id="cup-layer-mid" class="cup-layer cup-layer-mid"></div>
+            <div id="cup-layer-bot" class="cup-layer cup-layer-bot"></div>
+          </div>
+          <span class="cup-order-label" data-i18n="custom.previewLabel">Így kérd a pultnál:</span>
+          <p id="cup-order-phrase" class="cup-order-phrase">Jeges Házi eperpüré + Barista zabtej · 50% Félig édes (Kedvenc)</p>
+          <p class="cup-tip" data-i18n="custom.tip">Tipp: A 50%-os édesség mellett a zöld tea természetes umamija és a gyümölcsök íze is tisztábban érvényesül.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Ritual -->
+    <section id="craft" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="craft.eyebrow">A MATCHY35° RITUÁLÉ</span>
+          <h2 class="section-title" data-i18n="craft.title">Nem porból kevert szirup. Valódi teakultúra.</h2>
+          <p class="section-subtitle" data-i18n="craft.subtitle">Minden egyes poharat frissen készítünk el előtted a Nagy Templom utcai pultunkban.</p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card reveal-up">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"></path><path d="M7 6c2 4 8 4 10 0"></path><path d="M6 12h12"></path></svg>
+            </div>
+            <h3 data-i18n="craft.card1Title">Bambusz chasennel habosítva</h3>
+            <p data-i18n="craft.card1Desc">A matchát ideális hőfokú vízzel verjük sűrű habbá, így sosem lesz keserű vagy szemcsés a korty végén.</p>
+          </article>
+
+          <article class="craft-card reveal-up">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="11" rx="8" ry="4"></ellipse><path d="M4 11v4c0 2.2 3.6 4 8 4s8-1.8 8-4v-4"></path></svg>
+            </div>
+            <h3 data-i18n="craft.card2Title">Felhőkönnyű japán desszertek</h3>
+            <p data-i18n="craft.card2Desc">A soufflé pancake tésztáját levegősre forgatjuk, a sajttortát és a piskótatekercset pedig valódi matchával sütjük.</p>
+          </article>
+
+          <article class="craft-card reveal-up">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="12" height="16" rx="3"></rect><line x1="6" y1="10" x2="18" y2="10"></line><line x1="6" y1="15" x2="18" y2="15"></line></svg>
+            </div>
+            <h3 data-i18n="craft.card3Title">Látványos, tiszta rétegek</h3>
+            <p data-i18n="craft.card3Desc">Valódi gyümölcspürék, sós tejszínhab és növényi tejek különülnek el a pohárban az első keverésig.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery with Lightbox -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="gallery.eyebrow">PILLANATKÉPEK A PULTBÓL</span>
+          <h2 class="section-title" data-i18n="gallery.title">Ízek, amiket előbb a szemeddel kóstolsz meg</h2>
+          <p class="section-subtitle" data-i18n="gallery.hint">Kattints bármelyik fotóra a nagyításhoz</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-index="0">
+            <img src="assets/images/souffle-pancake.webp" alt="Frissen sült japán soufflé pancake matcha krémmel és eperrel" width="1200" height="896" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap2">Frissen sült japán soufflé pancake matcha krémmel és eperrel</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-index="1">
+            <img src="assets/images/signature-drinks.webp" alt="Mango Matcha, Biscoff Matcha és frissítő Yuzu Matcha Soda" width="1200" height="896" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap3">Mango Matcha, Biscoff Matcha és frissítő Yuzu Matcha Soda</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-index="2">
+            <img src="assets/images/mochi-cheesecake.webp" alt="Krémes Matcha Basque sajttorta és kézműves daifuku mochi" width="1200" height="896" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap4">Krémes Matcha Basque sajttorta és kézműves daifuku mochi</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-index="3">
+            <img src="assets/images/hero-matcha-duo.webp" alt="Jeges Strawberry Matcha és Caramel Salted Foam duó" width="896" height="1200" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap1">Jeges Strawberry Matcha &amp; Caramel Salted Foam duó</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="reviews.eyebrow">VENDÉGEINK ÍRTÁK</span>
+          <h2 class="section-title" data-i18n="reviews.title">Miért térnek vissza hozzánk a Corvin-negyedben?</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal-up">
+            <div>
+              <div class="review-stars" aria-label="5 csillag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+              </div>
+              <p class="review-quote" data-i18n="reviews.q1">„Végre egy hely Budapesten, ahol kérhetem félig édesen a matchát, és tényleg érezni a zöld tea igazi, telt ízét. A sós karamellhab kötelező!”</p>
+            </div>
+            <span class="review-author" data-i18n="reviews.a1">Dóra · Google vélemény (5/5)</span>
+          </article>
+
+          <article class="review-card reveal-up">
+            <div>
+              <div class="review-stars" aria-label="5 csillag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+              </div>
+              <p class="review-quote" data-i18n="reviews.q2">„A soufflé pancake olyan puha, mint egy felhő, az epres jeges matcha pedig pont úgy néz ki élőben is, mint a fotókon.”</p>
+            </div>
+            <span class="review-author" data-i18n="reviews.a2">Máté · Helyi idegenvezető (5/5)</span>
+          </article>
+
+          <article class="review-card reveal-up">
+            <div>
+              <div class="review-stars" aria-label="5 csillag">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon></svg>
+              </div>
+              <p class="review-quote" data-i18n="reviews.q3">„Két percre van a Corvin sétánytól, kedves a kiszolgálás, és zabtejjel is szuper krémes a Biscoff Matcha.”</p>
+            </div>
+            <span class="review-author" data-i18n="reviews.a3">Elena · Google vélemény (5/5)</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section id="visit" class="section">
+      <div class="container">
+        <div class="visit-card reveal-up">
+          <div>
+            <span class="eyebrow" data-i18n="visit.eyebrow">LÁTOGASS EL HOZZÁNK</span>
+            <h2 class="section-title" data-i18n="visit.title">Ugorj be egy friss matchára a Corvin-negyednél</h2>
+            <p class="section-subtitle" data-i18n="visit.subtitle">Ülj le nálunk egy desszertre, kérj elviteles poharat sétához, vagy rendeld házhoz kedvencedet.</p>
+
+            <div class="info-list">
+              <div class="info-item">
+                <strong data-i18n="visit.addressLabel">Címünk</strong>
+                <span data-i18n="visit.addressValue">1082 Budapest, Nagy Templom utca 17–33.</span>
+                <small data-i18n="visit.addressHint">Corvin-negyed M3 metrótól és a Corvin sétánytól 2–3 perc séta</small>
+              </div>
+              <div class="info-item">
+                <strong data-i18n="visit.phoneLabel">Telefon</strong>
+                <a href="tel:+36300744902">+36 30 074 4902</a>
+              </div>
+              <div class="info-item">
+                <strong data-i18n="visit.instaLabel">Instagram</strong>
+                <a href="https://www.instagram.com/matchy35budapest" target="_blank" rel="noopener noreferrer">@matchy35budapest</a>
+              </div>
+            </div>
+
+            <div class="visit-actions">
+              <a href="https://maps.google.com/?q=Matchy35+Budapest+Nagy+Templom+utca+17-33" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="visit.mapBtn">Megnyitás Google Térképen</a>
+              <a href="https://www.instagram.com/matchy35budapest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="visit.instaBtn">Kövess Instagramon</a>
+            </div>
+          </div>
+
+          <div class="map-visual">
+            <div>
+              <span class="eyebrow" data-i18n="visit.hoursLabel">Nyitvatartás</span>
+              <div class="hours-box">
+                <strong data-i18n="visit.hoursDays">Hétfő – Vasárnap</strong>
+                <span class="menu-price" data-i18n="visit.hoursTime">09:00 – 21:00</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="menu-desc" style="margin-bottom: var(--space-md);" data-i18n="visit.addressHint">Corvin-negyed M3 metrótól és a Corvin sétánytól 2–3 perc séta</p>
+              <a href="https://www.foodora.hu/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;" data-i18n="visit.foodoraBtn">Rendelés Foodorán</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Matchy35° Budapest</div>
+        <p style="margin: 0.25rem 0 0; font-size: 0.92rem;" data-i18n="footer.tagline">Japán matcha bár, rétegezett italok és friss desszertek Budapest szívében.</p>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.rights">© 2026 Matchy35° Budapest · Minden jog fenntartva.</span>
+        <a href="https://beszterczey.com" target="_blank" rel="noopener noreferrer" data-i18n="footer.credit">Készítette: Besztweb</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Fotógaléria" hidden>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="assets/images/souffle-pancake.webp" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n-aria="gallery.prevAria" aria-label="Előző fotó">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" data-i18n-aria="gallery.closeAria" aria-label="Galéria bezárása">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <button type="button" id="lightbox-next" class="lightbox-btn" data-i18n-aria="gallery.nextAria" aria-label="Következő fotó">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
