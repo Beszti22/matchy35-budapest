@@ -592,13 +592,70 @@ body.nav-open .mobile-drawer {
   overflow: hidden;
 }
 
-.ritual-canvas {
+.ritual-film {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0.4;
+}
+
+.ritual-film-slide {
+  position: absolute;
+  inset: -5%;
+  background-size: cover;
+  background-position: center 58%;
+  opacity: 0;
+  filter: saturate(0.82) brightness(0.62) contrast(1.05);
+  animation-duration: 24s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform, opacity;
+}
+
+.ritual-film-a { animation-name: ritual-film-pan-a; animation-delay: 0s; }
+.ritual-film-b { animation-name: ritual-film-pan-b; animation-delay: 6s; }
+.ritual-film-c { animation-name: ritual-film-pan-c; animation-delay: 12s; }
+.ritual-film-d { animation-name: ritual-film-pan-d; animation-delay: 18s; }
+
+@keyframes ritual-film-pan-a {
+  0%, 100% { opacity: 0; transform: scale(1.05) translate(0, 0); }
+  4% { opacity: 0.5; }
+  20% { opacity: 0.5; }
+  25% { opacity: 0; transform: scale(1.14) translate(-1.8%, -1.2%); }
+}
+
+@keyframes ritual-film-pan-b {
+  0%, 100% { opacity: 0; transform: scale(1.05) translate(0, 0); }
+  4% { opacity: 0.5; }
+  20% { opacity: 0.5; }
+  25% { opacity: 0; transform: scale(1.14) translate(1.8%, -1%); }
+}
+
+@keyframes ritual-film-pan-c {
+  0%, 100% { opacity: 0; transform: scale(1.1) translate(0, 0); }
+  4% { opacity: 0.5; }
+  20% { opacity: 0.5; }
+  25% { opacity: 0; transform: scale(1.0) translate(-1.4%, 1.3%); }
+}
+
+@keyframes ritual-film-pan-d {
+  0%, 100% { opacity: 0; transform: scale(1.05) translate(0, 0); }
+  4% { opacity: 0.5; }
+  20% { opacity: 0.5; }
+  25% { opacity: 0; transform: scale(1.14) translate(1.2%, 1.1%); }
+}
+
+.ritual-film-scrim {
+  position: absolute;
+  inset: -5%;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 38, 24, 0.55) 0%,
+    rgba(16, 38, 24, 0.8) 65%,
+    rgba(16, 38, 24, 0.92) 100%
+  );
 }
 
 #craft .container {
@@ -607,8 +664,13 @@ body.nav-open .mobile-drawer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ritual-canvas {
-    opacity: 0.22;
+  .ritual-film-slide {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+  .ritual-film-a {
+    opacity: 0.3;
   }
 }
 
