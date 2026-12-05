@@ -16,6 +16,8 @@ window.MATCHY_I18N = {
     "nav.cta": "Irány az étlap",
     "nav.langAria": "Nyelv váltása angolra",
     "nav.menuToggleAria": "Menü megnyitása vagy bezárása",
+    "mobile.call": "Hívás",
+    "mobile.route": "Útvonal a bárba",
 
     "hero.badgeOpen": "Ma is nyitva 21:00-ig · Corvin-negyed",
     "hero.badgeMorning": "Nyitva minden nap 09:00–21:00 · Corvin-negyed",
@@ -188,6 +190,8 @@ window.MATCHY_I18N = {
     "nav.cta": "Explore Menu",
     "nav.langAria": "Switch language to Hungarian",
     "nav.menuToggleAria": "Toggle navigation menu",
+    "mobile.call": "Call",
+    "mobile.route": "Get directions",
 
     "hero.badgeOpen": "Open today until 9:00 PM · Corvin Quarter",
     "hero.badgeMorning": "Open daily 9:00 AM – 9:00 PM · Corvin Quarter",

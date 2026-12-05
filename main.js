@@ -141,6 +141,57 @@
     });
   }
 
+  function reducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function triggerPour() {
+    const wrap = document.getElementById("cup-wrap");
+    if (!wrap || reducedMotion()) return;
+    wrap.classList.remove("is-pouring");
+    void wrap.offsetWidth;
+    wrap.classList.add("is-pouring");
+  }
+
+  function initTide() {
+    const tide = document.getElementById("matcha-tide");
+    if (!tide) return;
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      tide.style.height = p < 0.03 ? "0" : (6 + p * 24) + "vh";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function initTilt() {
+    const visual = document.querySelector(".hero-visual");
+    const frame = document.querySelector(".hero-photo-frame");
+    if (!visual || !frame || reducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
+    visual.addEventListener("mousemove", (e) => {
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    visual.addEventListener("mouseleave", () => {
+      frame.style.transform = "";
+    });
+  }
+
+  function initPourOnView() {
+    const section = document.getElementById("customize");
+    if (!section || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) {
+        triggerPour();
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(section);
+  }
+
   function initCustomizer() {
     const botLayer = document.getElementById("cup-layer-bot");
     const midLayer = document.getElementById("cup-layer-mid");
@@ -164,6 +215,7 @@
           midLayer.style.backgroundColor = color;
         }
         updateCupOrderText();
+        triggerPour();
       });
     });
   }
@@ -293,6 +345,9 @@
     initNavigation();
     initMenuFilter();
     initCustomizer();
+    initTide();
+    initTilt();
+    initPourOnView();
     initLightbox();
     initAnimations();
   });

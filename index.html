@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="matcha-tide" class="matcha-tide" aria-hidden="true">
+    <svg class="wave-svg matcha-tide-wave" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 23 Q150 0 300 23 T600 23 T900 23 T1200 23 V46 H0 Z" fill="#2e6f40"/></svg>
+    <div class="matcha-tide-body"></div>
+  </div>
   <a href="#main-content" class="skip-link">Ugrás a tartalomra</a>
 
   <header class="site-header">
@@ -68,6 +72,21 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-pour" aria-hidden="true">
+        <div class="pour-stream"></div>
+        <div class="pour-pool">
+          <svg class="wave-svg pour-wave" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 23 Q150 0 300 23 T600 23 T900 23 T1200 23 V46 H0 Z" fill="#2e6f40"/></svg>
+          <div class="pour-pool-body"></div>
+        </div>
+        <span class="pour-splash"></span>
+        <span class="pour-splash pour-splash-2"></span>
+        <span class="pour-bubble" style="--x:58%;--s:8px;--d:2.6s"></span>
+        <span class="pour-bubble" style="--x:64%;--s:12px;--d:3.4s"></span>
+        <span class="pour-bubble" style="--x:71%;--s:7px;--d:4.1s"></span>
+        <span class="pour-bubble" style="--x:78%;--s:10px;--d:2.9s"></span>
+        <span class="pour-bubble" style="--x:85%;--s:6px;--d:3.8s"></span>
+        <span class="pour-bubble" style="--x:92%;--s:11px;--d:4.6s"></span>
+      </div>
       <div class="hero-jp-stamp" aria-hidden="true">宇治抹茶</div>
 
       <div class="container hero-grid">
@@ -138,6 +157,18 @@
             <span data-i18n="strip.item4">Corvin sétánytól 2 perc sétára</span>
           </li>
         </ul>
+      </div>
+    </div>
+
+    <!-- Craving Ticker -->
+    <div class="crave-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">Strawberry Matcha</span><span class="ticker-item">Caramel Salted Foam</span><span class="ticker-item">Soufflé Pancake</span><span class="ticker-item">Biscoff Matcha</span><span class="ticker-item">Yuzu Matcha Soda</span><span class="ticker-item">Taro Cloud</span><span class="ticker-item">Matcha Basque Cheesecake</span><span class="ticker-item">Mango Matcha</span><span class="ticker-item">Daifuku Mochi</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item">Strawberry Matcha</span><span class="ticker-item">Caramel Salted Foam</span><span class="ticker-item">Soufflé Pancake</span><span class="ticker-item">Biscoff Matcha</span><span class="ticker-item">Yuzu Matcha Soda</span><span class="ticker-item">Taro Cloud</span><span class="ticker-item">Matcha Basque Cheesecake</span><span class="ticker-item">Mango Matcha</span><span class="ticker-item">Daifuku Mochi</span>
+        </div>
       </div>
     </div>
 
@@ -412,10 +443,13 @@
         </div>
 
         <div class="cup-preview-card" aria-live="polite">
-          <div class="cup-glass" aria-hidden="true">
-            <div id="cup-layer-top" class="cup-layer cup-layer-top"></div>
-            <div id="cup-layer-mid" class="cup-layer cup-layer-mid"></div>
-            <div id="cup-layer-bot" class="cup-layer cup-layer-bot"></div>
+          <div id="cup-wrap" class="cup-glass-wrap" aria-hidden="true">
+            <span class="cup-stream"></span>
+            <div class="cup-glass">
+              <div id="cup-layer-top" class="cup-layer cup-layer-top"></div>
+              <div id="cup-layer-mid" class="cup-layer cup-layer-mid"></div>
+              <div id="cup-layer-bot" class="cup-layer cup-layer-bot"></div>
+            </div>
           </div>
           <span class="cup-order-label" data-i18n="custom.previewLabel">Így kérd a pultnál:</span>
           <p id="cup-order-phrase" class="cup-order-phrase">Jeges Házi eperpüré + Barista zabtej · 50% Félig édes (Kedvenc)</p>
@@ -610,6 +644,11 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-cta">
+    <a href="tel:+36300744902" class="btn btn-secondary btn-sm" data-i18n="mobile.call">Hívás</a>
+    <a href="https://maps.google.com/?q=Matchy35+Budapest+Nagy+Templom+utca+17-33" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="mobile.route">Útvonal a bárba</a>
+  </div>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Fotógaléria" hidden>
