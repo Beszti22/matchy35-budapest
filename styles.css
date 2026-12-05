@@ -1367,103 +1367,12 @@ main,
   overflow: hidden;
 }
 
-.pour-stream {
-  display: none;
+.pour-canvas {
   position: absolute;
-  top: 0;
-  left: 54%;
-  width: 16px;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  border-radius: 0 0 12px 12px;
-  opacity: 0.5;
-  background: linear-gradient(180deg, #2e6f40, #5aa46e, #2e6f40) 0 0 / 100% 120px repeat-y;
-  transform-origin: top;
-  transform: scaleY(0);
-  animation: stream-in 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards, stream-flow 1.6s linear infinite;
-}
-
-@keyframes stream-in {
-  to { transform: scaleY(1); }
-}
-
-@keyframes stream-flow {
-  to { background-position-y: 120px; }
-}
-
-@media (min-width: 1024px) {
-  .pour-stream { display: block; }
-}
-
-.pour-pool {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 20%;
-  min-height: 90px;
-  opacity: 0.22;
-  transform: translateY(100%);
-  animation: pool-rise 4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
-}
-
-.pour-pool-body {
-  position: absolute;
-  top: 40px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--layer-matcha);
-}
-
-@keyframes pool-rise {
-  to { transform: translateY(0); }
-}
-
-.pour-splash {
-  display: none;
-  position: absolute;
-  left: calc(54% - 14px);
-  bottom: calc(20% - 6px);
-  width: 44px;
-  height: 12px;
-  border: 2px solid rgba(46, 111, 64, 0.55);
-  border-radius: 50%;
-  opacity: 0;
-  animation: splash-ring 1.8s ease-out 2.4s infinite backwards;
-}
-
-.pour-splash-2 {
-  animation-delay: 3.3s;
-}
-
-@keyframes splash-ring {
-  0% { opacity: 0; transform: scale(0.4); }
-  20% { opacity: 0.8; }
-  100% { opacity: 0; transform: scale(2); }
-}
-
-@media (min-width: 1024px) {
-  .pour-splash { display: block; }
-}
-
-.pour-bubble {
-  position: absolute;
-  bottom: 3%;
-  left: var(--x);
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: rgba(200, 230, 184, 0.95);
-  border: 1px solid rgba(46, 111, 64, 0.25);
-  opacity: 0;
-  animation: bubble-rise 5s ease-in infinite;
-  animation-delay: var(--d);
-}
-
-@keyframes bubble-rise {
-  0% { transform: translateY(0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.55; }
-  100% { transform: translateY(-120px) scale(1); opacity: 0; }
+  display: block;
 }
 
 .hero-photo-frame {
@@ -1626,11 +1535,7 @@ main,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pour-stream { animation: none; transform: scaleY(1); }
-  .pour-pool { animation: none; transform: none; }
   .wave-svg { animation: none; }
-  .pour-splash,
-  .pour-bubble { display: none; }
   .ticker-track { animation: none; }
   .crave-ticker { overflow-x: auto; }
   .hero-ctas .btn-primary { animation: none; }

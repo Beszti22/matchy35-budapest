@@ -285,6 +285,193 @@
     }, { passive: true });
   }
 
+  function initHeroPourCanvas() {
+    const canvas = document.getElementById("pour-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const host = canvas.parentElement;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, t = 0, rafId = null, running = false;
+
+    function resize() {
+      const rect = host.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame() {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      if (w < 1 || h < 1) {
+        if (running) rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
+
+      const showStream = w >= 1024;
+      const streamX = w * 0.54;
+      const poolTop = h * 0.8;
+
+      // Pool surface: wavy top edge, soft depth gradient
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, poolTop);
+      const waveAmp = 5;
+      for (let x = 0; x <= w; x += 24) {
+        const y = poolTop + Math.sin(x * 0.018 + t * 1.1) * waveAmp + Math.sin(x * 0.05 - t * 0.6) * 2;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      const poolGrad = ctx.createLinearGradient(0, poolTop, 0, h);
+      poolGrad.addColorStop(0, "rgba(74, 150, 92, 0.26)");
+      poolGrad.addColorStop(1, "rgba(22, 64, 36, 0.20)");
+      ctx.fillStyle = poolGrad;
+      ctx.fill();
+      ctx.clip();
+
+      // Shimmering light glints drifting across the surface
+      for (let i = 0; i < 7; i++) {
+        const gx = ((i / 7) * w + Math.sin(t * 0.35 + i * 1.7) * 36 + w) % w;
+        const gy = poolTop + 10 + ((i * 37) % Math.max(h - poolTop - 10, 1));
+        const glint = 0.05 + 0.055 * Math.sin(t * 1.8 + i * 2.1);
+        ctx.beginPath();
+        ctx.ellipse(gx, gy, 20, 2.4, -0.2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(210, 236, 196, " + Math.max(glint, 0) + ")";
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (showStream) {
+        const topY = -6;
+        const streamLen = poolTop - topY;
+        const segments = 36;
+        const leftPts = [];
+        const rightPts = [];
+        for (let i = 0; i <= segments; i++) {
+          const frac = i / segments;
+          const y = topY + frac * streamLen;
+          const baseHalfWidth = 7.5 * (1 - frac * 0.58);
+          const neck = 1 + 0.16 * Math.sin(frac * 15 - t * 5.2);
+          const halfWidth = Math.max(0.9, baseHalfWidth * neck);
+          const wob = Math.sin(frac * 5 + t * 2.4) * 2.2 * frac;
+          const x = streamX + wob;
+          leftPts.push([x - halfWidth, y]);
+          rightPts.push([x + halfWidth, y]);
+        }
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+        for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+        for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+        ctx.closePath();
+        const streamGrad = ctx.createLinearGradient(streamX - 9, 0, streamX + 9, 0);
+        streamGrad.addColorStop(0, "rgba(34, 88, 52, 0.55)");
+        streamGrad.addColorStop(0.45, "rgba(104, 176, 118, 0.62)");
+        streamGrad.addColorStop(0.58, "rgba(72, 144, 92, 0.55)");
+        streamGrad.addColorStop(1, "rgba(28, 76, 46, 0.5)");
+        ctx.fillStyle = streamGrad;
+        ctx.fill();
+
+        // Droplets breaking off the thinning tail (Plateau-Rayleigh style beading)
+        for (let i = 0; i < 4; i++) {
+          const dphase = (t * 1.5 + i * 0.91) % 1;
+          const dy = topY + streamLen * (0.8 + dphase * 0.2);
+          if (dy < poolTop - 2) {
+            const dx = streamX + Math.sin(dphase * 9 + i) * 2.6;
+            const dr = 2.8 - dphase * 1.3;
+            ctx.beginPath();
+            ctx.ellipse(dx, dy, dr * 0.8, dr, 0, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(72, 144, 92, 0.55)";
+            ctx.fill();
+          }
+        }
+
+        // Expanding ripple rings at the impact point (perspective ellipses)
+        for (let i = 0; i < 3; i++) {
+          const phase = (t * 0.65 + i * 0.34) % 1;
+          const alpha = (1 - phase) * 0.32;
+          ctx.beginPath();
+          ctx.ellipse(streamX, poolTop + 3, 12 + phase * 62, 3.5 + phase * 13, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(205, 234, 190, " + Math.max(alpha, 0) + ")";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+
+        // Splash droplets flung up on impact, falling back under gravity
+        for (let i = 0; i < 6; i++) {
+          const sphase = (t * 1.05 + i * 0.173) % 1;
+          const spread = (i - 2.5) * 9;
+          const localT = sphase * 0.55;
+          const sx = streamX + spread * localT * 2.1;
+          const sy = poolTop - (46 * localT - 170 * localT * localT);
+          if (sy < poolTop) {
+            const alpha = Math.max(0, 1 - sphase * 1.1) * 0.6;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(222, 242, 207, " + alpha + ")";
+            ctx.fill();
+          }
+        }
+      }
+
+      // Foam bubbles drifting up through the pool
+      for (let i = 0; i < 8; i++) {
+        const bx = (i / 8) * w + Math.sin(t * 0.5 + i * 2.1) * 22;
+        const bphase = (t * 0.16 + i * 0.37) % 1;
+        const by = h - bphase * (h - poolTop) * 0.85 - 6;
+        const r = 2 + 1.6 * Math.sin(i + t * 1.3);
+        if (by > poolTop) {
+          ctx.beginPath();
+          ctx.arc(bx, by, Math.max(r, 1), 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(200, 230, 184, " + (0.14 + 0.1 * Math.sin(t * 2 + i)) + ")";
+          ctx.fill();
+        }
+      }
+
+      if (running) rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      resize();
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+    }, { passive: true });
+
+    if (reducedMotion()) {
+      resize();
+      drawFrame();
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.05 });
+      io.observe(host);
+    } else {
+      start();
+    }
+  }
+
   function initRitualCanvas() {
     const canvas = document.getElementById("ritual-canvas");
     if (!canvas || !canvas.getContext) return;
@@ -514,5 +701,6 @@
     initLightbox();
     initAnimations();
     initRitualCanvas();
+    initHeroPourCanvas();
   });
 })();
