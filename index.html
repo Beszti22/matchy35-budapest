@@ -176,48 +176,110 @@
     <section id="menu" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="eyebrow" data-i18n="menu.eyebrow">ITAL- ÉS DESSZERTLAP</span>
+          <span class="eyebrow" data-i18n="menu.eyebrow">HIVATALOS ITAL- ÉS ÁRLISTA</span>
           <h2 class="section-title" data-i18n="menu.title">Válassz réteget a napodhoz</h2>
-          <p class="section-subtitle" data-i18n="menu.subtitle">Minden matcha italunkat kérheted hidegen jéggel vagy gőzölve melegen, növényi tejjel és egyéni cukorszinttel.</p>
+          <p class="section-subtitle" data-i18n="menu.subtitle">A lenti árak megegyeznek a pultunknál és Google-adatlapunkon kifüggesztett itallappal — minden ital kérhető hidegen jéggel vagy gőzölve melegen, növényi tejjel és egyéni cukorszinttel.</p>
+        </div>
+
+        <div class="board-showcase reveal-up">
+          <div class="board-photo-frame">
+            <img src="assets/images/real/menu-board-real.webp" alt="A Matchy35° Budapest hivatalos itallap táblája valódi árakkal, ahogy a Google Cégem adatlapon is szerepel" data-i18n-alt="menu.boardAlt" width="780" height="435" loading="lazy" decoding="async">
+          </div>
+          <div class="board-copy">
+            <strong data-i18n="menu.boardTitle">Ez lóg nálunk a pultnál</strong>
+            <p data-i18n="menu.boardDesc">Ugyanez a kifüggesztett itallap-tábla látható a Google-adatlapunkon is — az alábbi kártyákon pontosan ezeket az árakat találod.</p>
+          </div>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Étlap szűrő">
-          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="menu.filterAll">Összes kedvenc</button>
-          <button type="button" class="filter-btn" data-filter="signature" data-i18n="menu.filterSignature">Krémes &amp; Signature</button>
-          <button type="button" class="filter-btn" data-filter="fruity" data-i18n="menu.filterFruity">Gyümölcsös &amp; Szódás</button>
-          <button type="button" class="filter-btn" data-filter="desserts" data-i18n="menu.filterDesserts">Japán Desszertek</button>
-          <button type="button" class="filter-btn" data-filter="coffee" data-i18n="menu.filterCoffee">Specialty Kávé</button>
+          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="menu.filterAll">Összes</button>
+          <button type="button" class="filter-btn" data-filter="classic" data-i18n="menu.filterClassic">Classic Matchy35</button>
+          <button type="button" class="filter-btn" data-filter="milky" data-i18n="menu.filterMilky">Milky Matchy35</button>
+          <button type="button" class="filter-btn" data-filter="refreshers" data-i18n="menu.filterRefreshers">Refreshers</button>
+          <button type="button" class="filter-btn" data-filter="tea" data-i18n="menu.filterTea">Tea</button>
+          <button type="button" class="filter-btn" data-filter="coffee" data-i18n="menu.filterCoffee">Espresso House</button>
+          <button type="button" class="filter-btn" data-filter="desserts" data-i18n="menu.filterDesserts">Desszertek</button>
         </div>
 
         <div class="menu-grid">
-          <article class="menu-card" data-category="fruity">
+          <article class="menu-card" data-category="classic">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item1.name">Strawberry Matcha Latte</h3>
-                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+                <h3 data-i18n="menu.item1.name">Classic Matchy35</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item1.desc">Házi eperpüré réteg a pohár alján, selymes tej és frissen felvert japán matcha a tetején.</p>
+              <p class="menu-desc" data-i18n="menu.item1.desc">Tiszta, bambuszpamaccsal habosított Uji matcha — melegen vagy jégre töltve.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item1.price">2 870 Ft</span>
+              <span class="menu-price" data-i18n="menu.item1.price">1890/1990 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="classic">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item2.name">Cherry Cinnamon Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item2.desc">Fahéjas-meggyes árnyalat a krémes Classic Matchy35 alapon.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item2.price">2090/2190 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="classic">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item3.name">Vanilla Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item3.desc">Valódi vaníliával lágyított, krémes matcha latte.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item3.price">2090/2190 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-milk)"></span>
                 <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
               </span>
             </div>
           </article>
 
-          <article class="menu-card" data-category="signature">
+          <article class="menu-card" data-category="classic">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item2.name">Caramel Salted Foam Matcha</h3>
+                <h3 data-i18n="menu.item4.name">Earl Grey Matcha</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item4.desc">Bergamottos Earl Grey és matcha találkozása, melegen vagy jégen.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item4.price">2090/2190 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="milky">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item5.name">Biscoff Matcha</h3>
                 <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item2.desc">Lágy karamellás matcha vastag, enyhén sós tejszínhabkoronával — egyszerre édes és sós.</p>
+              <p class="menu-desc" data-i18n="menu.item5.desc">Karamellizált kekszkrém, hideg tejhab és ropogós Lotus morzsa karakteres matchával.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item2.price">2 870 Ft</span>
+              <span class="menu-price" data-i18n="menu.item5.price">2590 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-salted)"></span>
                 <span class="swatch-dot" style="background: var(--layer-milk)"></span>
@@ -226,85 +288,68 @@
             </div>
           </article>
 
-          <article class="menu-card" data-category="signature">
+          <article class="menu-card" data-category="milky">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item3.name">Biscoff Matcha</h3>
-                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+                <h3 data-i18n="menu.item6.name">Caramel Salted Matcha</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item3.desc">Karamellizált kekszkrém, hideg tejhab és ropogós Lotus kekszmorzsa karakteres matchával.</p>
+              <p class="menu-desc" data-i18n="menu.item6.desc">Lágy karamell és enyhén sós tejszínhab koronázza a krémes matchát.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item3.price">2 870 Ft</span>
+              <span class="menu-price" data-i18n="menu.item6.price">2290/2390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-salted)"></span>
-                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
-              </span>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="signature">
-            <div>
-              <div class="menu-card-top">
-                <h3 data-i18n="menu.item4.name">Taro Cloud Matcha</h3>
-                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
-              </div>
-              <p class="menu-desc" data-i18n="menu.item4.desc">Krémes lila taro és élénkzöld matcha látványos, bársonyos találkozása egyetlen pohárban.</p>
-            </div>
-            <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item4.price">2 790 Ft</span>
-              <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-milk)"></span>
                 <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
               </span>
             </div>
           </article>
 
-          <article class="menu-card" data-category="fruity">
+          <article class="menu-card" data-category="refreshers">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item5.name">Mango Matcha Latte</h3>
+                <h3 data-i18n="menu.item7.name">Strawberry Matcha</h3>
                 <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item5.desc">Napsütötte mangópüré, hideg tej és tiszta zöld tea rétegezve, szirupos mellékíz nélkül.</p>
+              <p class="menu-desc" data-i18n="menu.item7.desc">Házi eperrel rétegezett, hidegen tálalt frissítő matcha.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item5.price">2 870 Ft</span>
+              <span class="menu-price" data-i18n="menu.item7.price">2390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="refreshers">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item8.name">Mango Matcha</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item8.desc">Napsütötte mangó és tiszta zöld tea rétegei egy pohárban.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item8.price">2390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-mango)"></span>
-                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
                 <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
               </span>
             </div>
           </article>
 
-          <article class="menu-card" data-category="fruity">
+          <article class="menu-card" data-category="refreshers">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item6.name">Yuzu Matcha Soda</h3>
+                <h3 data-i18n="menu.item9.name">Earl Grey Matcha Cloud</h3>
                 <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item6.desc">Japán yuzu citrus, jéghideg buborékos víz és egy adag friss matcha — könnyű délutáni frissítő.</p>
+              <p class="menu-desc" data-i18n="menu.item9.desc">Felhőkönnyű tejhab bergamottos Earl Grey matchán.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item6.price">2 870 Ft</span>
-              <span class="swatch-dots" aria-hidden="true">
-                <span class="swatch-dot" style="background: var(--layer-soda)"></span>
-                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
-              </span>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="signature">
-            <div>
-              <div class="menu-card-top">
-                <h3 data-i18n="menu.item7.name">Classic Matchy 35°</h3>
-                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
-              </div>
-              <p class="menu-desc" data-i18n="menu.item7.desc">Letisztult, bambuszpamaccsal habosított matcha latte melegen vagy jégre töltve.</p>
-            </div>
-            <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item7.price">2 270 Ft</span>
+              <span class="menu-price" data-i18n="menu.item9.price">2390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-milk)"></span>
                 <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
@@ -312,70 +357,82 @@
             </div>
           </article>
 
-          <article class="menu-card" data-category="signature">
+          <article class="menu-card" data-category="tea">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item8.name">Earl Grey / Vanilla Matcha</h3>
-                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+                <h3 data-i18n="menu.item10.name">Fruit Tea</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item8.desc">Bergamottos szálas Earl Grey kivonattal vagy valódi vaníliával lágyított krémes matcha latte.</p>
+              <p class="menu-desc" data-i18n="menu.item10.desc">Gyümölcsös fekete tea, melegen szervírozva.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item8.price">2 510 Ft</span>
+              <span class="menu-price" data-i18n="menu.item10.price">1390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="tea">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item11.name">Black Tea</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item11.desc">Klasszikus szálas fekete tea, melegen szervírozva.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item11.price">1390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-salted)"></span>
-                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
               </span>
             </div>
           </article>
 
-          <article class="menu-card" data-category="desserts">
+          <article class="menu-card" data-category="tea">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item9.name">Soufflé Pancake Matcha Krémmel</h3>
-                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
-              </div>
-              <p class="menu-desc" data-i18n="menu.item9.desc">Magas, rezgősen könnyű japán palacsinta sűrű matcha mascarponéval és friss gyümölccsel.</p>
-            </div>
-            <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item9.price">3 190 Ft</span>
-              <span class="swatch-dots" aria-hidden="true">
-                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
-                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
-              </span>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="desserts">
-            <div>
-              <div class="menu-card-top">
-                <h3 data-i18n="menu.item10.name">Matcha Basque Cheesecake &amp; Roll</h3>
+                <h3 data-i18n="menu.item12.name">Green Tea</h3>
                 <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item10.desc">Krémes belsejű sült matcha sajttorta vagy pillekönnyű, matcha krémmel töltött piskótatekercs.</p>
+              <p class="menu-desc" data-i18n="menu.item12.desc">Könnyed szálas zöld tea, melegen szervírozva.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item10.price">2 870 Ft</span>
+              <span class="menu-price" data-i18n="menu.item12.price">1390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
-                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
               </span>
             </div>
           </article>
 
-          <article class="menu-card" data-category="desserts">
+          <article class="menu-card" data-category="tea">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item11.name">Kézműves Japán Mochi</h3>
-                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+                <h3 data-i18n="menu.item13.name">Mango Passion Fruit Tea</h3>
+                <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item11.desc">Puha rizstészta burokban hűtött matcha, eper vagy fekete szezám krémtöltelék.</p>
+              <p class="menu-desc" data-i18n="menu.item13.desc">Trópusi mangó és marakuja tea, jégre töltve.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item11.price">1 430 Ft</span>
+              <span class="menu-price" data-i18n="menu.item13.price">1890 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-mango)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="tea">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item14.name">Lychee Strawberry Tea</h3>
+                <span class="menu-tag" data-i18n="menu.tagSparkling">Frissítő</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item14.desc">Licsis-eprés frissítő tea, jégre töltve.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item14.price">1890 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
-                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
               </span>
             </div>
           </article>
@@ -383,22 +440,220 @@
           <article class="menu-card" data-category="coffee">
             <div>
               <div class="menu-card-top">
-                <h3 data-i18n="menu.item12.name">Flat White / Latte / Cappuccino</h3>
+                <h3 data-i18n="menu.item15.name">Espresso / Double Espresso</h3>
                 <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
               </div>
-              <p class="menu-desc" data-i18n="menu.item12.desc">Gondosan pörkölt espresso alapú kávéitalok (Espresso 950 Ft · Americano 1 190 Ft · Latte 1 670 Ft).</p>
+              <p class="menu-desc" data-i18n="menu.item15.desc">Gondosan pörkölt, rövid és dupla espresso.</p>
             </div>
             <div class="menu-card-footer">
-              <span class="menu-price" data-i18n="menu.item12.price">950 Ft-tól</span>
+              <span class="menu-price" data-i18n="menu.item15.price">790/890 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item16.name">Cappuccino / Flat White</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item16.desc">Krémes tejhabos kávék, baristák keze alól.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item16.price">1290/1390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item17.name">Mocha</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item17.desc">Csokoládés espresso alap, bársonyos tejhabbal.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item17.price">1290/1390 Ft</span>
               <span class="swatch-dots" aria-hidden="true">
                 <span class="swatch-dot" style="background: var(--layer-salted)"></span>
                 <span class="swatch-dot" style="background: var(--layer-milk)"></span>
               </span>
             </div>
           </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item18.name">Americano</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item18.desc">Hosszú, tiszta espresso alapú kávé melegen vagy jégen.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item18.price">990/1090 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item19.name">Vanilla Cold Foam Latte</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item19.desc">Latte valódi vaníliás hideghabbal a tetején.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item19.price">2090 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item20.name">Caramel Salted Latte</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item20.desc">Latte sós karamellel és lágy tejszínhabbal.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item20.price">2190/2290 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item21.name">Biscoff Latte</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item21.desc">Latte karamellizált Lotus kekszkrémmel.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item21.price">2390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-salted)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item22.name">Strawberry Cloud Latte</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item22.desc">Latte felhőkönnyű eperhabbal a tetején.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item22.price">2390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="coffee">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item23.name">Pistachio Latte</h3>
+                <span class="menu-tag" data-i18n="menu.tagNew">Signature</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item23.desc">Latte krémes pisztáciás ízesítéssel.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item23.price">2390 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item24.name">Soufflé Pancake Matcha Krémmel</h3>
+                <span class="menu-tag menu-tag-berry" data-i18n="menu.tagBest">Közönségkedvenc</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item24.desc">Magas, rezgősen könnyű japán palacsinta sűrű matcha mascarponéval és friss gyümölccsel.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item24.price">kb. 3 190 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item25.name">Biscoff Sajttorta &amp; Piskótatekercs</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item25.desc">Krémes belsejű sült matcha sajttorta Lotus kekszkéreggel, vagy pillekönnyű piskótatekercs.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item25.price">kb. 2 870 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+                <span class="swatch-dot" style="background: var(--layer-milk)"></span>
+              </span>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="desserts">
+            <div>
+              <div class="menu-card-top">
+                <h3 data-i18n="menu.item26.name">Kézműves Japán Mochi</h3>
+                <span class="menu-tag" data-i18n="menu.tagFresh">Frissen készül</span>
+              </div>
+              <p class="menu-desc" data-i18n="menu.item26.desc">Puha rizstészta burokban hűtött matcha, eper vagy fekete szezám krémtöltelék.</p>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-price" data-i18n="menu.item26.price">kb. 1 430 Ft</span>
+              <span class="swatch-dots" aria-hidden="true">
+                <span class="swatch-dot" style="background: var(--layer-strawberry)"></span>
+                <span class="swatch-dot" style="background: var(--layer-matcha)"></span>
+              </span>
+            </div>
+          </article>
         </div>
 
-        <p class="menu-note" data-i18n="menu.note">A feltüntetett árak tájékoztató jellegűek. Kérd zab-, mandula- vagy kókusztejjel, és válaszd ki a neked kényelmes cukorszintet a pultnál!</p>
+        <div class="menu-extras reveal-up">
+          <div class="menu-extras-box">
+            <strong data-i18n="menu.extrasMilkLabel">Alternatív tej</strong>
+            <span data-i18n="menu.extrasMilkDesc">Zab / mandula / kókusz / laktózmentes</span>
+            <span class="menu-extras-price">+300 Ft</span>
+          </div>
+          <div class="menu-extras-box">
+            <strong data-i18n="menu.extrasSweetLabel">Édesítő</strong>
+            <span data-i18n="menu.extrasSweetDesc">Vanília / karamell / cukormentes</span>
+            <span class="menu-extras-price">+300 Ft</span>
+          </div>
+        </div>
+
+        <p class="menu-note" data-i18n="menu.note">A matcha italok és teák ára megegyezik a hivatalos, pultnál kifüggesztett itallappal. A desszertek ára tájékoztató jellegű — válaszd ki a neked kényelmes cukorszintet a pultnál!</p>
       </div>
     </section>
 
@@ -506,21 +761,31 @@
 
         <div class="gallery-grid">
           <button type="button" class="gallery-item" data-index="0">
-            <img src="assets/images/souffle-pancake.webp" alt="Frissen sült japán soufflé pancake matcha krémmel és eperrel" width="1200" height="896" loading="lazy" decoding="async">
-            <span class="gallery-caption" data-i18n="gallery.cap2">Frissen sült japán soufflé pancake matcha krémmel és eperrel</span>
+            <img src="assets/images/real/biscoff-matcha-street-real.webp" alt="Vendégünk Biscoff Matchája a Nagy Templom utcai pultunk előtt — vendég fotója a Google-adatlapunkról" width="449" height="470" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap5">Biscoff Matcha elviteles pohárban, séta közben a Corvin-negyedben — vendégünk fotója</span>
           </button>
 
           <button type="button" class="gallery-item" data-index="1">
-            <img src="assets/images/signature-drinks.webp" alt="Mango Matcha, Biscoff Matcha és frissítő Yuzu Matcha Soda" width="1200" height="896" loading="lazy" decoding="async">
-            <span class="gallery-caption" data-i18n="gallery.cap3">Mango Matcha, Biscoff Matcha és frissítő Yuzu Matcha Soda</span>
+            <img src="assets/images/real/souffle-pancake-real.webp" alt="Friss soufflé pancake matcha krémmel, friss bogyós gyümölcsökkel — vendég fotója a Google-adatlapunkról" width="449" height="470" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap2">Frissen sült japán soufflé pancake matcha krémmel és bogyós gyümölccsel</span>
           </button>
 
           <button type="button" class="gallery-item" data-index="2">
-            <img src="assets/images/mochi-cheesecake.webp" alt="Krémes Matcha Basque sajttorta és kézműves daifuku mochi" width="1200" height="896" loading="lazy" decoding="async">
-            <span class="gallery-caption" data-i18n="gallery.cap4">Krémes Matcha Basque sajttorta és kézműves daifuku mochi</span>
+            <img src="assets/images/real/mango-matcha-real.webp" alt="Mangó Matcha a pultunkon, rétegezett mangóval és matchával — vendég fotója a Google-adatlapunkról" width="337" height="470" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap3">Mangó Matcha a pultunkon — Google-adatlapunk egyik legnépszerűbb fotója</span>
           </button>
 
           <button type="button" class="gallery-item" data-index="3">
+            <img src="assets/images/real/biscoff-cheesecake-real.webp" alt="Biscoff sajttorta szelet Lotus kekszkéreggel — vendég fotója a Google-adatlapunkról" width="337" height="470" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap4">Biscoff sajttorta szelet, ropogós Lotus kekszkéreggel</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-index="4">
+            <img src="assets/images/real/counter-duo-real.webp" alt="Két matcha ital a pultunkon baristáinkkal a háttérben — vendég fotója a Google-adatlapunkról" width="449" height="470" loading="lazy" decoding="async">
+            <span class="gallery-caption" data-i18n="gallery.cap6">Két friss pohár a pultunkon, baristáink keze alól</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-index="5">
             <img src="assets/images/hero-matcha-duo.webp" alt="Jeges Strawberry Matcha és Caramel Salted Foam duó" width="896" height="1200" loading="lazy" decoding="async">
             <span class="gallery-caption" data-i18n="gallery.cap1">Jeges Strawberry Matcha &amp; Caramel Salted Foam duó</span>
           </button>
@@ -653,7 +918,7 @@
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Fotógaléria" hidden>
     <div class="lightbox-inner">
-      <img id="lightbox-img" class="lightbox-img" src="assets/images/souffle-pancake.webp" alt="">
+      <img id="lightbox-img" class="lightbox-img" src="assets/images/real/souffle-pancake-real.webp" alt="">
       <p id="lightbox-caption" class="lightbox-caption"></p>
       <div class="lightbox-controls">
         <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n-aria="gallery.prevAria" aria-label="Előző fotó">
