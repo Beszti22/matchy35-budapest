@@ -598,7 +598,7 @@ body.nav-open .mobile-drawer {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.4;
 }
 
 #craft .container {
@@ -608,7 +608,7 @@ body.nav-open .mobile-drawer {
 
 @media (prefers-reduced-motion: reduce) {
   .ritual-canvas {
-    opacity: 0.35;
+    opacity: 0.22;
   }
 }
 

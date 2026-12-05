@@ -727,6 +727,23 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function easeInOutQuad(x) {
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    }
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
+    }
+    function clamp01(x) {
+      return Math.max(0, Math.min(1, x));
+    }
+
+    // Full ritual loop: measuring the powder, whisking it, then pouring it out.
+    const DUR_MEASURE = 3.2;
+    const DUR_WHISK = 5.2;
+    const DUR_POUR = 2.4;
+    const DUR_PAUSE = 1.2;
+    const CYCLE = DUR_MEASURE + DUR_WHISK + DUR_POUR + DUR_PAUSE;
+
     function drawFrame() {
       t += 0.016;
       ctx.clearRect(0, 0, w, h);
@@ -741,98 +758,231 @@
       const ry = rx * 0.52;
       const bowlCy = cy - ry * 0.3;
 
-      // Rising steam
+      const cyclePos = t % CYCLE;
+      let phase, phaseT;
+      if (cyclePos < DUR_MEASURE) {
+        phase = "measure";
+        phaseT = cyclePos / DUR_MEASURE;
+      } else if (cyclePos < DUR_MEASURE + DUR_WHISK) {
+        phase = "whisk";
+        phaseT = (cyclePos - DUR_MEASURE) / DUR_WHISK;
+      } else if (cyclePos < DUR_MEASURE + DUR_WHISK + DUR_POUR) {
+        phase = "pour";
+        phaseT = (cyclePos - DUR_MEASURE - DUR_WHISK) / DUR_POUR;
+      } else {
+        phase = "pause";
+        phaseT = (cyclePos - DUR_MEASURE - DUR_WHISK - DUR_POUR) / DUR_PAUSE;
+      }
+
+      // Water/liquid fill fraction of the bowl (0 = empty, 1 = full), driven by phase
+      const waterFillStart = 0.15;
+      let liquidFrac;
+      if (phase === "measure" || phase === "pause") {
+        liquidFrac = 0;
+      } else if (phase === "whisk") {
+        liquidFrac = easeOutCubic(clamp01(phaseT / waterFillStart));
+      } else {
+        liquidFrac = 1 - easeInOutQuad(phaseT);
+      }
+
+      // Powder pile building up at the bottom of the bowl during measuring
+      const powderFrac = phase === "measure" ? phaseT : (phase === "pause" ? 0 : (phase === "whisk" ? Math.max(0, 1 - phaseT / waterFillStart) : 0));
+
+      // Rising steam, stronger once there is liquid in the bowl
+      const steamBoost = phase === "whisk" || phase === "pour" ? 1 : 0.35;
       for (let i = 0; i < 3; i++) {
-        const phase = t * 0.6 + i * 2.1;
+        const sp = t * 0.6 + i * 2.1;
         const sx = cx - rx * 0.3 + i * rx * 0.3;
         const sy0 = cy - ry * 2.5;
         ctx.beginPath();
-        ctx.strokeStyle = "rgba(245, 242, 234, " + (0.08 + 0.05 * Math.sin(phase)) + ")";
+        ctx.strokeStyle = "rgba(245, 242, 234, " + (steamBoost * (0.08 + 0.05 * Math.sin(sp))) + ")";
         ctx.lineWidth = 2;
         ctx.moveTo(sx, sy0);
         for (let k = 0; k < 5; k++) {
-          ctx.lineTo(sx + Math.sin(phase + k * 0.8) * 6, sy0 - k * 10);
+          ctx.lineTo(sx + Math.sin(sp + k * 0.8) * 6, sy0 - k * 10);
         }
         ctx.stroke();
       }
 
-      // Chawan bowl body
+      // Chawan bowl body (shifts slightly during the pour to suggest a tilt)
+      const tiltX = phase === "pour" ? easeInOutQuad(phaseT) * rx * 0.1 : 0;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry * 1.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + tiltX, cy, rx, ry * 1.9, 0, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(245, 242, 234, 0.05)";
       ctx.fill();
       ctx.strokeStyle = "rgba(200, 230, 184, 0.35)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Swirling matcha liquid, clipped to the bowl mouth
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(cx, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
-      ctx.clip();
-
-      ctx.beginPath();
-      ctx.ellipse(cx, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(46, 111, 64, 0.5)";
-      ctx.fill();
-
-      for (let layer = 0; layer < 3; layer++) {
-        const rot = t * (0.5 + layer * 0.2) + layer * 2;
+      // Powder pile (measuring phase): a small flat mound at the bottom, pre-whisk
+      if (powderFrac > 0.01) {
         ctx.save();
-        ctx.translate(cx, bowlCy);
-        ctx.rotate(rot);
         ctx.beginPath();
-        ctx.ellipse(
-          rx * 0.15 * Math.sin(layer + t * 0.3),
-          ry * 0.12 * Math.cos(layer + t * 0.3),
-          rx * (0.78 - layer * 0.14),
-          ry * (0.7 - layer * 0.12),
-          0, 0, Math.PI * 2
-        );
-        ctx.fillStyle = "rgba(61, 138, 83, " + (0.45 - layer * 0.1) + ")";
+        ctx.ellipse(cx, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
+        ctx.clip();
+        const pileH = ry * 0.5 * powderFrac;
+        ctx.beginPath();
+        ctx.ellipse(cx, bowlCy + ry * 0.85 - pileH * 0.4, rx * 0.5 * powderFrac + rx * 0.1, pileH, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(61, 138, 83, 0.55)";
         ctx.fill();
         ctx.restore();
       }
 
-      // Froth bubbles near the rim
-      for (let i = 0; i < 10; i++) {
-        const ang = (i / 10) * Math.PI * 2 + t * 0.6;
-        const bx = cx + Math.cos(ang) * rx * 0.58;
-        const by = bowlCy + Math.sin(ang) * ry * 0.5;
-        const r = 2.4 + 1.8 * Math.sin(t * 2.2 + i);
+      // Swirling matcha liquid, clipped to the bowl mouth
+      if (liquidFrac > 0.01) {
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(bx, by, Math.max(r, 1), 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(200, 230, 184, " + (0.22 + 0.16 * Math.sin(t * 3 + i)) + ")";
+        ctx.ellipse(cx + tiltX, bowlCy, rx * 0.92, ry * 0.85 * liquidFrac, 0, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.beginPath();
+        ctx.ellipse(cx + tiltX, bowlCy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(46, 111, 64, " + (0.5 * liquidFrac) + ")";
         ctx.fill();
+
+        for (let layer = 0; layer < 3; layer++) {
+          const rot = t * (0.5 + layer * 0.2) + layer * 2;
+          ctx.save();
+          ctx.translate(cx + tiltX, bowlCy);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          ctx.ellipse(
+            rx * 0.15 * Math.sin(layer + t * 0.3),
+            ry * 0.12 * Math.cos(layer + t * 0.3),
+            rx * (0.78 - layer * 0.14),
+            ry * (0.7 - layer * 0.12),
+            0, 0, Math.PI * 2
+          );
+          ctx.fillStyle = "rgba(61, 138, 83, " + (0.45 - layer * 0.1) * liquidFrac + ")";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Froth bubbles near the rim, only once whisked (fade in through the whisk phase)
+        const frothFrac = phase === "whisk" ? clamp01((phaseT - waterFillStart) / 0.25) : (phase === "pour" ? liquidFrac : 0);
+        if (frothFrac > 0.01) {
+          for (let i = 0; i < 10; i++) {
+            const ang = (i / 10) * Math.PI * 2 + t * 0.6;
+            const bx = cx + tiltX + Math.cos(ang) * rx * 0.58;
+            const by = bowlCy + Math.sin(ang) * ry * 0.5;
+            const r = 2.4 + 1.8 * Math.sin(t * 2.2 + i);
+            ctx.beginPath();
+            ctx.arc(bx, by, Math.max(r, 1), 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(200, 230, 184, " + (frothFrac * (0.22 + 0.16 * Math.sin(t * 3 + i))) + ")";
+            ctx.fill();
+          }
+        }
+        ctx.restore();
       }
-      ctx.restore();
 
-      // Bamboo chasen whisking in a fast circular motion
-      const whiskCx = cx + Math.cos(t * 6) * rx * 0.2;
-      const whiskCy = bowlCy + Math.sin(t * 6) * ry * 0.22;
-      const handleTopX = cx + rx * 0.7;
-      const handleTopY = cy - ry * 3.1;
+      // Measuring: a bamboo chashaku scoop dips in from the side and tips powder into the bowl
+      if (phase === "measure") {
+        const reps = 2;
+        const repCycle = (phaseT * reps) % 1;
+        const approachEnd = 0.55;
+        const tipEnd = 0.8;
+        let scoopProgress = 1;
+        let tipAmount = 0;
+        if (repCycle < approachEnd) {
+          scoopProgress = repCycle / approachEnd;
+        } else if (repCycle < tipEnd) {
+          tipAmount = (repCycle - approachEnd) / (tipEnd - approachEnd);
+        } else {
+          scoopProgress = 1 - (repCycle - tipEnd) / (1 - tipEnd);
+        }
+        const startX = cx - rx * 2.1, startY = bowlCy + ry * 0.5;
+        const endX = cx - rx * 0.3, endY = bowlCy - ry * 0.85;
+        const ease = easeInOutQuad(scoopProgress);
+        const scoopX = startX + (endX - startX) * ease;
+        const scoopY = startY + (endY - startY) * ease;
+        const tilt = tipAmount * 1.05;
 
-      ctx.beginPath();
-      ctx.moveTo(handleTopX, handleTopY);
-      ctx.lineTo(whiskCx, whiskCy - ry * 0.5);
-      ctx.strokeStyle = "rgba(200, 166, 110, 0.55)";
-      ctx.lineWidth = 3;
-      ctx.lineCap = "round";
-      ctx.stroke();
-
-      ctx.strokeStyle = "rgba(200, 166, 110, 0.4)";
-      ctx.lineWidth = 1.2;
-      const tineCount = 9;
-      for (let i = 0; i < tineCount; i++) {
-        const spread = (i / (tineCount - 1) - 0.5) * rx * 0.42;
+        ctx.save();
+        ctx.translate(scoopX, scoopY);
+        ctx.rotate(-0.5 + tilt);
+        ctx.strokeStyle = "rgba(200, 166, 110, 0.55)";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(whiskCx, whiskCy - ry * 0.5);
-        ctx.quadraticCurveTo(
-          whiskCx + spread * 0.6, whiskCy - ry * 0.05,
-          whiskCx + spread, whiskCy + ry * 0.3
-        );
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-rx * 0.55, -ry * 0.3);
         ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(rx * 0.12, ry * 0.08, rx * 0.16, ry * 0.1, 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(200, 166, 110, 0.45)";
+        ctx.fill();
+        ctx.restore();
+
+        // Falling powder dust while tipping
+        if (tipAmount > 0.25) {
+          const dropFrac = (tipAmount - 0.25) / 0.75;
+          for (let i = 0; i < 4; i++) {
+            const dOff = i * 0.18;
+            const dp = clamp01(dropFrac - dOff);
+            if (dp <= 0 || dp >= 1) continue;
+            const dx = scoopX + rx * 0.1 + (cx - rx * 0.1 - scoopX) * dp * 0.3;
+            const dy = scoopY + (bowlCy - ry * 0.6 - scoopY) * dp;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 1.3, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(145, 196, 128, " + (0.5 * (1 - dp)) + ")";
+            ctx.fill();
+          }
+        }
+      }
+
+      // Whisking: bamboo chasen stirring in a fast circular motion
+      if (phase === "whisk") {
+        const whiskFade = Math.min(clamp01((phaseT - 0.02) / 0.08), clamp01((1 - phaseT) / 0.08));
+        if (whiskFade > 0.01) {
+          const whiskCx = cx + tiltX + Math.cos(t * 6) * rx * 0.2;
+          const whiskCy = bowlCy + Math.sin(t * 6) * ry * 0.22;
+          const handleTopX = cx + rx * 0.7;
+          const handleTopY = cy - ry * 3.1;
+
+          ctx.beginPath();
+          ctx.moveTo(handleTopX, handleTopY);
+          ctx.lineTo(whiskCx, whiskCy - ry * 0.5);
+          ctx.strokeStyle = "rgba(200, 166, 110, " + (0.55 * whiskFade) + ")";
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(200, 166, 110, " + (0.4 * whiskFade) + ")";
+          ctx.lineWidth = 1.2;
+          const tineCount = 9;
+          for (let i = 0; i < tineCount; i++) {
+            const spread = (i / (tineCount - 1) - 0.5) * rx * 0.42;
+            ctx.beginPath();
+            ctx.moveTo(whiskCx, whiskCy - ry * 0.5);
+            ctx.quadraticCurveTo(
+              whiskCx + spread * 0.6, whiskCy - ry * 0.05,
+              whiskCx + spread, whiskCy + ry * 0.3
+            );
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Pouring: a thin stream leaves the bowl rim and falls away out of frame
+      if (phase === "pour" && liquidFrac > 0.02) {
+        const pourX = cx + tiltX + rx * 0.85;
+        const pourY0 = bowlCy - ry * 0.15;
+        const pourLen = h - pourY0;
+        const segments = 10;
+        const wob = Math.sin(t * 7) * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(pourX - 2.2, pourY0);
+        for (let i = 0; i <= segments; i++) {
+          const frac = i / segments;
+          ctx.lineTo(pourX - 2.2 + wob * frac + frac * rx * 0.12, pourY0 + frac * pourLen);
+        }
+        for (let i = segments; i >= 0; i--) {
+          const frac = i / segments;
+          ctx.lineTo(pourX + 2.2 + wob * frac + frac * rx * 0.12, pourY0 + frac * pourLen);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(61, 138, 83, " + (0.5 * liquidFrac) + ")";
+        ctx.fill();
       }
 
       if (running) rafId = requestAnimationFrame(drawFrame);
@@ -857,6 +1007,7 @@
 
     if (reducedMotion()) {
       resize();
+      t = DUR_MEASURE + DUR_WHISK * 0.5;
       drawFrame();
       return;
     }
